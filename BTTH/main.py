@@ -1,5 +1,5 @@
 class Drink:
-    def __init__(self, code: str, name: str, price: float):
+    def __init__(self, code, name, price):
         self.code = code.strip().upper()
         self.name = name.strip().title()
         
@@ -7,14 +7,14 @@ class Drink:
         self.is_available = True
 
     @property
-    def price(self) -> float:
+    def price(self):
         return self.__price
 
-    def toggle_available(self) -> None:
+    def toggle_available(self):
         self.is_available = not self.is_available
 
 
-def find_drink_by_code(code: str, menu_list: list[Drink]) -> Drink:
+def find_drink_by_code(code, menu_list):
     cleaned_code = code.strip().upper()
     for drink in menu_list:
         if drink.code == cleaned_code:
@@ -39,15 +39,15 @@ def run_menu_system():
         choice = input("Chọn chức năng (1-4): ").strip()
 
         if choice == "1":
-            print("--- DANH SÁCH ĐỒ UỐNG ---\n")
-            print(f"{'Mã món':<8} | {'Tên món':<18} | {'Giá bán':<8} | Trạng thái")
+            print("DANH SÁCH ĐỒ UỐNG")
+            print(f"{'Mã món'} | {'Tên món'} | {'Giá bán'} | Trạng thái")
             
             for drink in menu:
                 status_str = "Đang bán" if drink.is_available else "Ngừng bán"
-                print(f"{drink.code:<8} | {drink.name:<18} | {drink.price:<8,.0f} | {status_str}")
+                print(f"{drink.code} | {drink.name} | {drink.price} | {status_str}")
 
         elif choice == "2":
-            print("--- THÊM ĐỒ UỐNG MỚI ---")
+            print("THÊM ĐỒ UỐNG MỚI")
             code_input = input("Nhập mã món: ").strip().upper()
             
             if not code_input:
@@ -77,7 +77,7 @@ def run_menu_system():
             print(f" Đã thêm món {new_drink.name} vào thực đơn")
 
         elif choice == "3":
-            print("--- CẬP NHẬT TRẠNG THÁI KINH DOANH ---")
+            print("CẬP NHẬT TRẠNG THÁI KINH DOANH")
             code_input = input("Nhập mã món cần cập nhật: ").strip()
             
             drink = find_drink_by_code(code_input, menu)
